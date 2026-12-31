@@ -1,0 +1,4 @@
+date,payee,amount,type
+2026-12-01,Swiggy,250,debit
+2026-12-02,Ravi,500,credit
+2026-12-03,Metro,60,debit

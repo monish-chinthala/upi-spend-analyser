@@ -1,0 +1,21 @@
+<h1>UPI Spend Analyser</h1>
+<input type="file" id="file" accept=".csv">
+<p id="totals"></p>
+<pre id="rows"></pre>
+
+<script>
+document.getElementById("file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const lines = (await file.text()).trim().split(/\r?\n/).slice(1);
+  let spent = 0, received = 0;
+  for (const line of lines) {
+    const [date, payee, amount, type] = line.split(",");
+    if (type === "debit") spent += Number(amount);
+    if (type === "credit") received += Number(amount);
+  }
+  document.getElementById("rows").textContent = lines.join("\n");
+  document.getElementById("totals").textContent =
+    `Spent: ₹${spent} | Received: ₹${received}`;
+});
+</script>
